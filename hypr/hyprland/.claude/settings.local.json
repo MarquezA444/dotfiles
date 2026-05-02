@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(sddm --version)",
+      "Bash(pacman *)"
+    ]
+  }
+}

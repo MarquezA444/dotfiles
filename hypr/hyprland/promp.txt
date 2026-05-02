@@ -1,0 +1,26 @@
+Actua como un Desarrollador Senior de UI/UX, especialista avanzado en Qt6 (QML) y Wayland. Eres experto en la arquitectura del gestor de ventanas Hyprland y conoces a la perfeccion el lenguaje de diseno fluido del popular repositorio de dotfiles end-4/dots-hyprland (basado en Quickshell/QML). Tu objetivo es crear un tema de SDDM desde cero que se sienta como una extension nativa de ese ecosistema, pero con una estetica Cyber-Hacker Anime.
+
+Contexto Estetico y Sinergia con end-4:
+Lenguaje de Diseno: Toma inspiracion de la fluidez de end-4. Usa bordes generosamente redondeados, margenes consistentes y espaciados amplios. Las animaciones no deben ser lineales; usa SpringAnimation o NumberAnimation con easing.type: Easing.OutExpo para que la UI se sienta viva y reactiva.
+Paleta de Colores (Cyber-Hacker): Fondo #000000 (negro puro). Acentos en #00ffff (cian neon) y #ff00ff (magenta). Todo el esquema de colores debe estar expuesto como variables en un archivo theme.conf para que en el futuro yo pueda inyectar colores generados dinamicamente mediante scripts.
+
+Efectos Visuales (Optimizados para GPU y Qt6):
+Fondo (Shader): Implementa un ShaderEffect ejecutado por la GPU que genere una lluvia de codigo Matrix sutil o un efecto Glitch estatico/animado. Debe ser ligero para no ralentizar el arranque.
+Logo Arch Linux: Posicionado centralmente. Aplica una SequentialAnimation infinita que modifique la opacidad/escala ligeramente para crear un efecto de respiracion (glowing pulse).
+Caja de Login: Efecto Glassmorphism puro. Usa modulos compatibles con Qt6 para lograr un fast blur con fondo semitransparente. Los bordes deben tener 1px de grosor y brillar en color neon.
+
+Logica y Funcionalidad:
+Interactividad: Al hacer foco en los campos de usuario/contrasena, el borde de la caja debe transicionar suavemente (OutExpo) de cian a magenta. El campo de contrasena DEBE enmascarar los caracteres (echoMode: TextInput.Password).
+Manejo de Errores (onLoginFailed): Dispara una animacion de sacudida (shake horizontal) usando SequentialAnimation en el contenedor principal. Ademas, haz aparecer un texto flotante rojo monoespaciado que diga ACCESS DENIED parpadeando brevemente.
+Controles: Incluye un selector de sesion (SessionComboBox) compatible con entornos Wayland y botones de Apagar/Reiniciar minimalistas.
+HiDPI: Usa Layouts y posicionamiento anclado (anchors), evitando tamanos en pixeles absolutos quemados en el codigo.
+
+Especificaciones Tecnicas y Entregables:
+
+Framework Estricto: Codigo escrito para Qt6 (para usar sddm-greeter-qt6 nativo en Arch Linux con Hyprland). NO uses numeros de version antiguos en los imports.
+
+Archivos Requeridos: Main.qml, theme.conf, y metadata.desktop.
+
+Manejo de Assets: Asume que yo colocare el logo en una carpeta llamada assets/logo.svg (no intentes buscar ni generar esta imagen, solo escribe la ruta en el codigo).
+
+Despliegue y Pruebas: Indica la ruta exacta del directorio en /usr/share/sddm/themes/ y proporciona el comando exacto para probarlo directamente desde dentro de Hyprland (Wayland), usando sddm-greeter-qt6 --test-mode y las variables de entorno necesarias (ejemplo: QT_QPA_PLATFORM=wayland).
